@@ -1,0 +1,19 @@
+# Start with one command:  docker compose up --build
+# Then open http://localhost:3000
+# Works with NO keys. Without GEMINI_API_KEY the app shows its screens and uses the browser's built-in voice;
+# to enable the Gemini voice assistant, copy .env.example to .env and add your key.
+services:
+  sahayak:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      SKIP_STARTUP_CHECK: "1"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_FALLBACK_MODELS: ${GEMINI_FALLBACK_MODELS:-}
+      GEMINI_TTS_MODEL: ${GEMINI_TTS_MODEL:-}
+      GEMINI_TTS_FALLBACK_MODELS: ${GEMINI_TTS_FALLBACK_MODELS:-}
+      GEMINI_TTS_VOICE: ${GEMINI_TTS_VOICE:-}
+    restart: unless-stopped

@@ -1,0 +1,5 @@
+.env
+.git
+test
+netlify
+node_modules

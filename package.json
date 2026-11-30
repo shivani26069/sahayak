@@ -1,0 +1,12 @@
+{
+  "name": "sahayak-live",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Sahayak - voice-first form filling assistant (Gemini voice + brain)",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node server.js --check",
+    "test": "node test/run.js"
+  },
+  "engines": { "node": ">=20.6" }
+}
